@@ -1,0 +1,32 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Configure Orbit Beat Release",
+			"type": "shell",
+			"command": "$env:PATH = 'C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;' + $env:PATH; & 'C:\\Users\\HP\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\\cmake-4.4.4-windows-x86_64\\bin\\cmake.exe' -S . -B build-rewrite -G 'MinGW Makefiles' -DCMAKE_BUILD_TYPE=Release",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Build Orbit Beat Release",
+			"type": "shell",
+			"command": "$env:PATH = 'C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;' + $env:PATH; & 'C:\\Users\\HP\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\\cmake-4.4.4-windows-x86_64\\bin\\cmake.exe' --build build-rewrite --config Release --parallel",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Run Orbit Beat",
+			"type": "shell",
+			"command": "Start-Process -FilePath (Join-Path (Get-Location) 'build-rewrite\\flac\\adofai.exe') -WorkingDirectory (Get-Location)",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

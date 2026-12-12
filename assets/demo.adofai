@@ -1,0 +1,18 @@
+{
+  "angleData": [0, 90, 45, 180, 270, 135, 0, 225, 90, 315, 180, 45, 270, 135, 0, 999],
+  "settings": {
+    "songFilename": "",
+    "bpm": 120,
+    "offset": 0,
+    "pitch": 1,
+    "countdownTicks": 4,
+    "trackColor": "#80B2A9",
+    "secondaryTrackColor": "#FFB966",
+    "backgroundColor": "#0D141B"
+  },
+  "actions": [
+    {"floor": 4, "eventType": "Checkpoint"},
+    {"floor": 7, "eventType": "Twirl"},
+    {"floor": 10, "eventType": "SetSpeed", "speedType": "Multiplier", "bpmMultiplier": 1.15}
+  ]
+}
